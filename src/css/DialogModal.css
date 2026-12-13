@@ -1,0 +1,186 @@
+.app-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.48);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.app-dialog-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  animation: appDialogPop 0.18s ease-out;
+}
+
+@keyframes appDialogPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.app-dialog-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.app-dialog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.app-dialog-icon.tone-error,
+.app-dialog-icon.tone-danger {
+  background: linear-gradient(135deg, #fee2e2, #fecdd3);
+  color: #dc2626;
+}
+
+.app-dialog-icon.tone-warning {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #d97706;
+}
+
+.app-dialog-icon.tone-success {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #16a34a;
+}
+
+.app-dialog-icon.tone-info {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  color: #0284c7;
+}
+
+.app-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.app-dialog-close:hover {
+  background: #eef2f6;
+  color: #0f172a;
+}
+
+.app-dialog-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.app-dialog-message {
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #475569;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.app-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app-dialog-btn-cancel {
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-dialog-btn-cancel:hover {
+  background: #f8fafc;
+}
+
+.app-dialog-btn-confirm {
+  padding: 10px 20px;
+  border-radius: 11px;
+  border: none;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 92px;
+}
+
+.app-dialog-btn-confirm.tone-error,
+.app-dialog-btn-confirm.tone-danger {
+  background: linear-gradient(120deg, #ef4444, #dc2626);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+}
+
+.app-dialog-btn-confirm.tone-warning {
+  background: linear-gradient(120deg, #f59e0b, #d97706);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+}
+
+.app-dialog-btn-confirm.tone-success {
+  background: linear-gradient(120deg, #10b981, #059669);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+}
+
+.app-dialog-btn-confirm.tone-info {
+  background: linear-gradient(120deg, #0ea5e9, #0284c7);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+}
+
+.app-dialog-btn-confirm:focus-visible,
+.app-dialog-btn-cancel:focus-visible,
+.app-dialog-close:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .app-dialog-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .app-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .app-dialog-btn-cancel,
+  .app-dialog-btn-confirm {
+    width: 100%;
+  }
+}

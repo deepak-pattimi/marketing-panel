@@ -1,0 +1,105 @@
+.qin-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 52px 24px;
+  background: #ffffff;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.qin-empty-state.is-embedded {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 28px 20px;
+}
+
+.qin-empty-state.is-compact {
+  padding: 32px 16px;
+  gap: 8px;
+}
+
+.qin-empty-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.qin-empty-state.is-compact .qin-empty-icon-wrap {
+  width: 44px;
+  height: 44px;
+}
+
+.qin-empty-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.qin-empty-state.is-compact .qin-empty-title {
+  font-size: 0.95rem;
+}
+
+.qin-empty-desc {
+  margin: 0;
+  max-width: 420px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.qin-empty-state.is-compact .qin-empty-desc {
+  font-size: 0.82rem;
+}
+
+.qin-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qin-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+
+.qin-empty-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.qin-empty-btn.is-primary {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.qin-empty-btn.is-primary:hover {
+  background: #1e293b;
+}
