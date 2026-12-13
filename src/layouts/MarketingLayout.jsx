@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Briefcase, ChevronRight, Menu, ShieldCheck, X } from 'lucide-react';
+import { Briefcase, ChevronRight, LogOut, Menu, ShieldCheck, X } from 'lucide-react';
+import { marketingAuth } from '../authService';
+import SignOutConfirmModal from '../components/SignOutConfirmModal';
 import '../css/AdminLayout.css';
 
 const navigation = [
@@ -13,12 +15,19 @@ const navigation = [
 export default function MarketingLayout() {
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSignOutOpen, setIsSignOutOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
   const sidebarRef = useRef(null);
   const menuRef = useRef(null);
+  const logoutBtnRef = useRef(null);
+
+  const user = marketingAuth.currentUser;
+  const userName = user?.name || user?.username || 'Marketing Admin';
 
   const activePage =
     navigation.flatMap((group) => group.items).find((item) => location.pathname === item.path)?.label ||
-    'Marketing';
+    'Marketing Team';
 
   useEffect(() => {
     if (!isSidebarOpen) return;
@@ -53,6 +62,30 @@ export default function MarketingLayout() {
     };
   }, [isSidebarOpen]);
 
+  const requestLogout = () => {
+    setLogoutError('');
+    setIsSidebarOpen(false);
+    setIsSignOutOpen(true);
+  };
+
+  const cancelLogout = () => {
+    if (isSigningOut) return;
+    setIsSignOutOpen(false);
+    setLogoutError('');
+    setTimeout(() => logoutBtnRef.current?.focus(), 0);
+  };
+
+  const handleLogout = async () => {
+    setIsSigningOut(true);
+    setLogoutError('');
+    try {
+      await marketingAuth.signOut();
+    } catch {
+      setLogoutError('Could not sign out. Please try again.');
+      setIsSigningOut(false);
+    }
+  };
+
   return (
     <div className="admin-layout">
       <a className="admin-skip-link" href="#marketing-content">
@@ -68,6 +101,7 @@ export default function MarketingLayout() {
         aria-label="Marketing navigation"
         role={isSidebarOpen ? 'dialog' : undefined}
         aria-modal={isSidebarOpen || undefined}
+        inert={isSignOutOpen ? true : undefined}
       >
         <Link
           to="/"
@@ -122,9 +156,13 @@ export default function MarketingLayout() {
               Marketing Panel<span>marketing.qinrooms.com</span>
             </div>
           </div>
+          <button ref={logoutBtnRef} onClick={requestLogout} className="admin-logout">
+            <LogOut size={17} />
+            Sign out
+          </button>
         </div>
       </aside>
-      <div className="admin-main" inert={isSidebarOpen ? true : undefined}>
+      <div className="admin-main" inert={isSidebarOpen || isSignOutOpen ? true : undefined}>
         <header className="admin-topbar">
           <div className="admin-breadcrumb">
             <button
@@ -142,10 +180,10 @@ export default function MarketingLayout() {
             <strong>{activePage}</strong>
           </div>
           <div className="admin-profile">
-            <span className="admin-profile-avatar">M</span>
+            <span className="admin-profile-avatar">{userName.slice(0, 1).toUpperCase()}</span>
             <div>
-              <span className="admin-profile-name">Marketing Panel</span>
-              <span className="admin-profile-role">Qin Rooms</span>
+              <span className="admin-profile-name">{userName}</span>
+              <span className="admin-profile-role">Marketing administrator</span>
             </div>
           </div>
         </header>
@@ -153,6 +191,15 @@ export default function MarketingLayout() {
           <Outlet />
         </main>
       </div>
+      <SignOutConfirmModal
+        isOpen={isSignOutOpen}
+        userName={userName}
+        portalName="Marketing Panel"
+        isSubmitting={isSigningOut}
+        error={logoutError}
+        onCancel={cancelLogout}
+        onConfirm={handleLogout}
+      />
     </div>
   );
 }

@@ -1,16 +1,9 @@
+import { getMarketingToken, marketingAuth } from '../authService';
+
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3017/api';
 
-const getOptionalToken = () => {
-  if (typeof window === 'undefined') return null;
-  try {
-    return localStorage.getItem('adminToken') || import.meta.env.VITE_ADMIN_TOKEN || null;
-  } catch {
-    return import.meta.env.VITE_ADMIN_TOKEN || null;
-  }
-};
-
 export const apiClient = async (endpoint, options = {}) => {
-  const token = getOptionalToken();
+  const token = getMarketingToken();
   const headers = { ...options.headers };
 
   if (token) {
@@ -35,6 +28,9 @@ export const apiClient = async (endpoint, options = {}) => {
   }
 
   if (!response.ok) {
+    if (response.status === 401 && !endpoint.endsWith('/login')) {
+      marketingAuth.clearSession();
+    }
     throw new Error(data?.error || 'API request failed');
   }
 

@@ -1,0 +1,43 @@
+.admin-login { position: relative; min-height: 100vh; min-height: 100dvh; padding: 38px 6vw 24px; overflow: hidden; background: radial-gradient(ellipse at 8% 40%,#e1e5ea,transparent 50%),radial-gradient(ellipse at 90% 15%,#e6e9ee,transparent 45%),radial-gradient(ellipse at 80% 95%,#f5e4d8,transparent 50%),#f5f6f7; display: flex; flex-direction: column; }
+.admin-login-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.admin-login-layout { width: 100%; max-width: 1140px; margin: auto; padding: 65px 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 95px; align-items: center; position: relative; z-index: 1; }
+.admin-login-kicker { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 2px; color: #6c747f; font-weight: 600; }
+.admin-login-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: #e31d37; }
+.admin-login-intro h1 { font-size: clamp(40px,4.4vw,64px); font-weight: 550; letter-spacing: -2.8px; line-height: 1.12; margin: 24px 0; color: #393e44; }
+.admin-login-intro > p { font-size: 14px; color: #767a80; line-height: 1.9; max-width: 355px; }
+.admin-login-feature { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: #5e646d; font-size: 12px; }
+.admin-login-feature span { display: block; font-size: 11px; color: #6b6f75; margin-top: 7px; }
+.admin-login .login-box, .admin-login .signup-box { width: 100%; max-width: 440px; padding: 39px; border-radius: 30px; border: 1px solid #ffffffef; background: linear-gradient(135deg,#ffffffc7,#ffffff82); -webkit-backdrop-filter: blur(30px) saturate(130%); backdrop-filter: blur(30px) saturate(130%); box-shadow: 0 24px 70px #5c626b12,inset 0 1px 0 white; }
+.admin-login-lock { display: grid; place-items: center; width: 51px; height: 51px; color: #da1b34; border: 1px solid #fff; border-radius: 17px; background: linear-gradient(140deg,#f0f2f5,#d7dce2); box-shadow: 0 5px 10px #e4284112; margin-bottom: 27px; }
+.admin-login-eyebrow { font-size: 9px; color: #6b6f75; letter-spacing: 1.6px; }
+.admin-login .login-title, .admin-login .signup-title { font-size: 29px; font-weight: 600; letter-spacing: -1px; margin: 9px 0; color: #3c4147; }
+.admin-login .login-subtitle, .admin-login .signup-subtitle { font-size: 12px; color: #6b6f75; margin: 0 0 28px; line-height: 1.6; }
+.admin-login .login-form, .admin-login .signup-form { display: flex; flex-direction: column; gap: 20px; }
+.admin-login .login-label, .admin-login .signup-label { display: block; color: #63686e; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.admin-login .login-input, .admin-login .signup-input { width: 100%; padding: 14px; border: 1px solid #e1e3e6c9; background: #ffffff8f; border-radius: 12px; color: #3d4147; font-family: inherit; font-size: 14px; box-shadow: inset 0 2px 4px #3d424903; outline: none; transition: border-color .2s,box-shadow .2s; }
+.admin-login input::placeholder { color: #6b6f75; font-size: 12px; }
+.admin-login .login-input:focus, .admin-login .signup-input:focus { border-color: #eb5b6e; box-shadow: 0 0 0 3px #e5304812; }
+.admin-password-field { position: relative; }
+.admin-login .admin-password-field input { padding-right: 48px; }
+.admin-password-field > button { display: grid; place-items: center; position: absolute; right: 7px; top: 6px; height: 34px; width: 34px; background: transparent; border: 0; border-radius: 8px; color: #959aa1; cursor: pointer; }
+.admin-login .login-btn, .admin-login .signup-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; margin-top: 5px; padding: 15px; border: 1px solid #e53149; border-radius: 13px; background: linear-gradient(120deg,#e73f55,#c91930); box-shadow: 0 7px 18px #da1b3429,inset 0 1px 0 #ffffff45; color: white; font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer; transition: transform .2s,box-shadow .2s; }
+.admin-login .login-btn:hover:not(:disabled), .admin-login .signup-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 22px #da1b3437; }
+.admin-login .login-btn:disabled, .admin-login .signup-btn:disabled { opacity: .65; cursor: wait; }
+.admin-login .login-error, .admin-login .signup-error { padding: 12px; background: #f6f7f9; border: 1px solid #d7dce4; color: #be182e; border-radius: 10px; font-size: 12px; line-height: 1.6; margin-bottom: 18px; }
+.admin-login-restricted { display: flex; gap: 6px; align-items: center; justify-content: center; border-top: 1px solid #e1e3e6; margin-top: 26px; padding-top: 20px; color: #6b6f75; font-size: 10px; }
+.admin-login-footer { display: flex; justify-content: space-between; gap: 15px; color: #6b6f75; font-size: 11px; position: relative; }
+.admin-login-orbit { position: absolute; width: 480px; height: 480px; border: 1px solid #ffffff5c; border-radius: 50%; box-shadow: inset 0 0 45px #ffffff20,0 0 60px #ffffff20; pointer-events: none; }
+.admin-login-orbit-one { left: -260px; bottom: -180px; }
+.admin-login-orbit-two { right: -160px; top: -260px; width: 640px; height: 640px; }
+.admin-login.admin-signup { align-items: center; justify-content: center; }
+.admin-login .signup-header { text-align: center; }
+.admin-login .signup-link { color: #c4182f; }
+@media (max-width: 950px) { .admin-login-layout { gap: 40px; } .admin-login .login-box { padding: 30px; } }
+@media (max-width: 700px) { .admin-login { padding: 25px 22px; } .admin-login-layout { grid-template-columns: 1fr; gap: 30px; padding: 35px 0; max-width: 440px; } .admin-login-intro { display: none; } .admin-login .login-box { padding: 30px 26px; } .admin-login-footer { font-size: 10px; flex-wrap: wrap; } .admin-login .login-input,.admin-login .signup-input { font-size: 16px; } }
+@supports not (backdrop-filter: blur(1px)) { .admin-login .login-box,.admin-login .signup-box { background: #f9f9fa; } }
+@media (prefers-reduced-transparency: reduce) { .admin-login .login-box,.admin-login .signup-box { background: #f9f9fa; backdrop-filter: none; } }
+
+.portal-login-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+.portal-login-links a, .portal-login-links button { color: #536477; font: inherit; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.portal-login-links :is(a,button):hover { color: #d90f2d; }
+.portal-login-hint { color: #687585; font-size: 11px; line-height: 1.6; margin: 8px 0 0; }

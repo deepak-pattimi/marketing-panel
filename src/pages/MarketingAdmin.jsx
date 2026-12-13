@@ -28,7 +28,7 @@ const EMPTY_FORM = {
 };
 
 async function fetchMarketingMembers() {
-  const membersRes = await apiClient('/admin/marketing/members');
+  const membersRes = await apiClient('/marketing-panel/members');
   return Array.isArray(membersRes) ? membersRes : membersRes?.data || [];
 }
 
@@ -161,13 +161,13 @@ export default function MarketingAdmin() {
         status: form.status,
       };
       if (form.id) {
-        await apiClient(`/admin/marketing/members/${form.id}`, {
+        await apiClient(`/marketing-panel/members/${form.id}`, {
           method: 'PATCH',
           body: JSON.stringify(payload),
         });
         toast.success('Marketing member updated.');
       } else {
-        await apiClient('/admin/marketing/members', {
+        await apiClient('/marketing-panel/members', {
           method: 'POST',
           body: JSON.stringify(payload),
         });
@@ -193,7 +193,7 @@ export default function MarketingAdmin() {
     );
     if (!confirmed) return;
     try {
-      await apiClient(`/admin/marketing/members/${member._id}`, { method: 'DELETE' });
+      await apiClient(`/marketing-panel/members/${member._id}`, { method: 'DELETE' });
       toast.success('Member removed.');
       await loadData({ initial: false });
     } catch (err) {
