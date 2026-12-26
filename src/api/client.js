@@ -1,9 +1,9 @@
 import { getMarketingToken, marketingAuth } from '../authService';
+import { getWebCache, setWebCache, invalidateWebCachePrefix, isStrictEndpoint } from './webCache';
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3017/api';
 
-export const apiClient = async (endpoint, options = {}) => {
-  const token = getMarketingToken();
+const fetchFresh = async (endpoint, options, token) => {
   const headers = { ...options.headers };
 
   if (token) {
@@ -34,5 +34,32 @@ export const apiClient = async (endpoint, options = {}) => {
     throw new Error(data?.error || 'API request failed');
   }
 
+  return data;
+};
+
+export const apiClient = async (endpoint, options = {}) => {
+  const method = String(options.method || 'GET').toUpperCase();
+  const token = getMarketingToken();
+  const canCache = method === 'GET' && !isStrictEndpoint(endpoint) && !options.skipCache;
+
+  if (canCache) {
+    const cached = getWebCache(endpoint);
+    if (cached) {
+      if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+        fetchFresh(endpoint, options, token)
+          .then((fresh) => setWebCache(endpoint, fresh))
+          .catch(() => {});
+      }
+      return cached.data;
+    }
+  }
+
+  const data = await fetchFresh(endpoint, options, token);
+  if (canCache) {
+    setWebCache(endpoint, data);
+  } else if (method !== 'GET') {
+    const rootSegment = '/' + String(endpoint || '').replace(/^\/+/, '').split('/')[0];
+    invalidateWebCachePrefix(rootSegment);
+  }
   return data;
 };
